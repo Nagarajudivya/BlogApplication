@@ -65,5 +65,27 @@
         <a th:href="@{/delete/{id}(id=${post.id})}">Delete</a>
     </div>
 </div>
+
+<div style="margin-top: 30px; text-align: center;">
+
+    <span th:if="${currentPage > 0}">
+        <a th:href="@{|/?page=${currentPage - 1}|}"
+           style="margin-right: 10px;">Previous</a>
+    </span>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{|/?page=${i}|}"
+           th:text="${i + 1}"
+           style="margin: 5px;"
+           th:styleappend="${i == currentPage} ? 'font-weight:bold; color:red;' : ''">
+        </a>
+    </span>
+
+    <span th:if="${currentPage < totalPages - 1}">
+        <a th:href="@{|/?page=${currentPage + 1}|}"
+           style="margin-left: 10px;">Next</a>
+    </span>
+
+</div>
 </body>
 </html>

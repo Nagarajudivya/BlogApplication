@@ -4,7 +4,11 @@ import com.BlogPostApplication.BlogApplication.Repository.PostRepository;
 import com.BlogPostApplication.BlogApplication.Entities.Post;
 import com.BlogPostApplication.BlogApplication.Entities.Tag;
 import com.BlogPostApplication.BlogApplication.Repository.TagRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Pageable;
+
 import java.util.ArrayList;
 
 import java.util.List;
@@ -59,6 +63,11 @@ public class PostService {
 
     public List<Tag> getAllTags(){
         return tagRepository.findAll();
+    }
+
+    public Page<Post> getPaginatedposts(int pageNo, int pageSize){
+        Pageable pageable = PageRequest.of(pageNo, pageSize);
+        return repository.findAll(pageable);
     }
 }
 

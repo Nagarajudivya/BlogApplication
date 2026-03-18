@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import com.BlogPostApplication.BlogApplication.Entities.Post;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -17,8 +18,15 @@ public class PostController {
     }
 
     @GetMapping("/")
-    public String Posts(Model model){
-        model.addAttribute("posts", service.getAllPosts());
+    public String Posts(Model model, @RequestParam(value = "page", defaultValue = "0") int page){
+        int pageSize = 2;
+
+        Page<Post> postPage = service.getPaginatedposts(page, pageSize);
+
+        model.addAttribute("posts", postPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", postPage.getTotalPages());
+//        model.addAttribute("posts", service.getAllPosts());
         return "posts";
     }
 
