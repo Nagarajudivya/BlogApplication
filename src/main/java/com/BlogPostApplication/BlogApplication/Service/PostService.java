@@ -69,5 +69,12 @@ public class PostService {
         Pageable pageable = PageRequest.of(pageNo, pageSize);
         return repository.findAll(pageable);
     }
+
+    public List<Post> searchPosts(String keyword){
+        if(keyword == null && keyword.trim().isEmpty()){
+            return repository.findAll();
+        }
+        return repository.searchPosts(keyword.trim());
+    }
 }
 

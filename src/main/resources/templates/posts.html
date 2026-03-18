@@ -44,6 +44,26 @@
     <a href="/create" class="add-button">Add Post</a>
 </div>
 
+<div style="margin-bottom: 20px;">
+
+    <form action="/" method="get">
+
+        <input type="text" name="keyword"
+               th:value="${keyword}"
+               placeholder="Search by title, content, author, tags..."
+               style="padding: 8px; width: 250px; border-radius: 5px; border: 1px solid #ccc;">
+
+        <button type="submit"
+                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #007bff; color: white;">
+             Search
+        </button>
+
+        <a href="/" style="margin-left: 10px;">Reset</a>
+
+    </form>
+
+</div>
+
 <div class="post-container">
     <div th:each="post: ${posts}" class="post-card">
 <!--        <h2 th:text="${post.title}"></h2>-->
