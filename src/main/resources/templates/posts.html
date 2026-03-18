@@ -3,6 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>Blog Application</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .top-bar {
+            margin-bottom: 20px;
+        }
+
+        .post-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .post-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px #ccc;
+        }
+
+        .post-card h2 a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .actions a {
+            margin-right: 10px;
+            color: blue;
+        }
+    </style>
 </head>
 <body>
 <h1>My Blog Application</h1>
@@ -11,8 +44,8 @@
     <a href="/create" class="add-button">Add Post</a>
 </div>
 
-<div>
-    <div th:each="post: ${posts}">
+<div class="post-container">
+    <div th:each="post: ${posts}" class="post-card">
 <!--        <h2 th:text="${post.title}"></h2>-->
         <h2>
             <a th:href="@{/post/{id}(id=${post.id})}"
@@ -24,7 +57,9 @@
             <span th:text="${#temporals.format(post.createdAt, 'dd-MM-yyyy')}"></span>
         </p>
 
-        <p th:text="${post.content}"></p>
+        <p>
+            <strong>Content: </strong><span th:text="${post.content}"></span>
+        </p>
 
         <a th:href="@{/edit/{id}(id=${post.id})}">Edit</a>
         <a th:href="@{/delete/{id}(id=${post.id})}">Delete</a>
