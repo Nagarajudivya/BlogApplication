@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Blog Application</title>
+</head>
+<body>
+
+<div class="top-bar">
+    <h3>My Blog Application</h3>
+</div>
+<div class="container">
+    <h1 th:text="${post.title}"></h1>
+    <div class="meta">
+        <strong>Author: </strong> <span th:text="${post.author}"></span>,
+        <span th:text="${#temporals.format(post.createdAt, 'dd-MM-yyyy')}"></span>
+    </div>
+
+    <div class="content">
+        <p th:text="${post.content}"></p>
+    </div>
+</div>
+
+</body>
+</html>

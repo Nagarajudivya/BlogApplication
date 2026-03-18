@@ -1,0 +1,64 @@
+package com.BlogPostApplication.BlogApplication.Service;
+
+import com.BlogPostApplication.BlogApplication.Repository.PostRepository;
+import com.BlogPostApplication.BlogApplication.Entities.Post;
+import com.BlogPostApplication.BlogApplication.Entities.Tag;
+import com.BlogPostApplication.BlogApplication.Repository.TagRepository;
+import org.springframework.stereotype.Service;
+import java.util.ArrayList;
+
+import java.util.List;
+
+@Service
+public class PostService {
+    private final PostRepository repository;
+    private final TagRepository tagRepository;
+
+    public PostService(PostRepository repository, TagRepository tagRepository){
+        this.repository=repository;
+        this.tagRepository = tagRepository;
+    }
+
+    public List<Post> getAllPosts(){
+        return repository.findAll();
+    }
+
+    public Post getPostById(Long id){
+        return repository.findById(id).orElse(null);
+    }
+
+//    public Post savePost(Post post, List<Long> tagIds){
+//        if(tagIds != null){
+//            List<Tag> tags = tagRepository.findAllById(tagIds);
+//            post.setTags(tags);
+//        }
+//        return repository.save(post);
+//    }
+
+    public Post savePost(Post post, String tags){
+        List<Tag> tagList = new ArrayList<>();
+        if(tags != null && !tags.isEmpty()){
+            String[] tagArray = tags.split(",");
+            for(String tagName : tagArray){
+                tagName = tagName.trim();
+                Tag tag = new Tag();
+                tag.setName(tagName);
+                tagRepository.save(tag);
+                tagList.add(tag);
+            }
+        }
+
+        post.setTags(tagList);
+
+        return repository.save(post);
+    }
+
+    public void deletePost(Long id){
+        repository.deleteById(id);
+    }
+
+    public List<Tag> getAllTags(){
+        return tagRepository.findAll();
+    }
+}
+
