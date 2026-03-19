@@ -1,12 +1,12 @@
 package com.BlogPostApplication.BlogApplication.Controller;
 
+import com.BlogPostApplication.BlogApplication.Entities.Tag;
 import com.BlogPostApplication.BlogApplication.Service.PostService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import com.BlogPostApplication.BlogApplication.Entities.Post;
 import org.springframework.data.domain.Page;
-
 import java.util.List;
 
 @Controller
@@ -63,8 +63,15 @@ public class PostController {
 
     @GetMapping("edit/{id}")
     public String editPost(@PathVariable Long id, Model model){
-        model.addAttribute("post", service.getPostById(id));
-        model.addAttribute("tags", service.getAllTags());
+        Post post = service.getPostById(id);
+
+        String tagString = "";
+        if(post.getTags() != null && !post.getTags().isEmpty()){
+            tagString = post.getTags().stream().map(Tag::getName).
+                    reduce((a, b) -> a + "," +b).orElse("");
+        }
+        model.addAttribute("post", post);
+        model.addAttribute("tagString", tagString);
         return "editPost";
     }
 
@@ -78,7 +85,14 @@ public class PostController {
     public String updatePost(@ModelAttribute Post post,
                              @RequestParam(value = "tagNames", required = false) String tagNames){
 
-        service.savePost(post, tagNames);
+        Post existingPost = service.getPostById(post.getId());
+
+        existingPost.setTitle(post.getTitle());
+        existingPost.setAuthor(post.getAuthor());
+        existingPost.setExcerpt(post.getExcerpt());
+        existingPost.setContent(post.getContent());
+
+        service.savePost(existingPost, tagNames);
         return "redirect:/";
     }
 

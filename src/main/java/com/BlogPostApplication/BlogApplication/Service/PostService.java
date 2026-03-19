@@ -8,7 +8,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
-
 import java.util.ArrayList;
 
 import java.util.List;
@@ -45,13 +44,19 @@ public class PostService {
             String[] tagArray = tags.split(",");
             for(String tagName : tagArray){
                 tagName = tagName.trim();
-                Tag tag = new Tag();
-                tag.setName(tagName);
-                tagRepository.save(tag);
-                tagList.add(tag);
+
+                Tag existingTag = tagRepository.findByName(tagName);
+
+                if(existingTag != null){
+                    tagList.add(existingTag);
+                }else{
+                    Tag tag = new Tag();
+                    tag.setName(tagName);
+                    tagRepository.save(tag);
+                    tagList.add(tag);
+                }
             }
         }
-
         post.setTags(tagList);
 
         return repository.save(post);
