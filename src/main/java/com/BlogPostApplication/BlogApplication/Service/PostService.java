@@ -6,6 +6,7 @@ import com.BlogPostApplication.BlogApplication.Entities.Tag;
 import com.BlogPostApplication.BlogApplication.Repository.TagRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
 import java.util.ArrayList;
@@ -70,16 +71,23 @@ public class PostService {
         return tagRepository.findAll();
     }
 
-    public Page<Post> getPaginatedposts(int pageNo, int pageSize){
-        Pageable pageable = PageRequest.of(pageNo, pageSize);
+    public Page<Post> getPaginatedposts(int pageNo, int pageSize, String sort){
+        Sort sorting = sort != null && sort.equals("asc")
+                ? Sort.by("publishedAt").ascending()
+                : Sort.by("publishedAt").descending();
+        Pageable pageable = PageRequest.of(pageNo, pageSize, sorting);
         return repository.findAll(pageable);
     }
 
-    public List<Post> searchPosts(String keyword){
+    public List<Post> searchPosts(String keyword, String sort){
         if(keyword == null && keyword.trim().isEmpty()){
             return repository.findAll();
         }
-        return repository.searchPosts(keyword.trim());
+        Sort sorting = sort != null &&sort.equals("asc")
+                ? Sort.by("publishedAt").ascending()
+                : Sort.by("publishedAt").descending();
+//        String sortOrder = (sort != null && sort.equals("asc")) ? "asc" : "desc";
+        return repository.searchPosts(keyword.trim(), sorting);
     }
 }
 

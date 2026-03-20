@@ -19,17 +19,18 @@ public class PostController {
 
     @GetMapping("/")
     public String Posts(Model model, @RequestParam(value = "page", defaultValue = "0") int page,
-                        @RequestParam(value = "keyword", required = false) String keyword){
+                        @RequestParam(value = "keyword", required = false) String keyword,
+                        @RequestParam(value = "sort", defaultValue = "desc") String sort){
         int pageSize = 2;
 
         if(keyword != null && !keyword.isEmpty()){
-            List<Post> posts = service.searchPosts(keyword);
+            List<Post> posts = service.searchPosts(keyword, sort);
 
             model.addAttribute("posts", posts);
             model.addAttribute("currentPage", 0);
             model.addAttribute("totalPages", 0);
         } else {
-            Page<Post> postPage = service.getPaginatedposts(page, pageSize);
+            Page<Post> postPage = service.getPaginatedposts(page, pageSize, sort);
 
             model.addAttribute("posts", postPage.getContent());
             model.addAttribute("currentPage", page);
@@ -38,6 +39,7 @@ public class PostController {
 
 //        model.addAttribute("posts", service.getAllPosts());
         model.addAttribute("keyword", keyword);
+        model.addAttribute("sort", sort);
         return "posts";
     }
 
