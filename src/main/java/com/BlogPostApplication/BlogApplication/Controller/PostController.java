@@ -17,28 +17,63 @@ public class PostController {
         this.service = service;
     }
 
+//    @GetMapping("/")
+//    public String Posts(Model model, @RequestParam(value = "page", defaultValue = "0") int page,
+//                        @RequestParam(value = "keyword", required = false) String keyword,
+//                        @RequestParam(value = "sort", defaultValue = "desc") String sort){
+//        int pageSize = 2;
+//
+//        if(keyword != null && !keyword.isEmpty()){
+//            List<Post> posts = service.searchPosts(keyword, sort);
+//
+//            model.addAttribute("posts", posts);
+//            model.addAttribute("currentPage", 0);
+//            model.addAttribute("totalPages", 0);
+//        } else {
+//            Page<Post> postPage = service.getPaginatedposts(page, pageSize, sort);
+//
+//            model.addAttribute("posts", postPage.getContent());
+//            model.addAttribute("currentPage", page);
+//            model.addAttribute("totalPages", postPage.getTotalPages());
+//        }
+//
+////        model.addAttribute("posts", service.getAllPosts());
+//        model.addAttribute("keyword", keyword);
+//        model.addAttribute("sort", sort);
+//        return "posts";
+//    }
+
+
     @GetMapping("/")
-    public String Posts(Model model, @RequestParam(value = "page", defaultValue = "0") int page,
+    public String Posts(Model model,
+                        @RequestParam(value = "page", defaultValue = "0") int page,
                         @RequestParam(value = "keyword", required = false) String keyword,
-                        @RequestParam(value = "sort", defaultValue = "desc") String sort){
+                        @RequestParam(value = "author", required = false) String author,
+                        @RequestParam(value = "tagName", required = false) String tagName,
+                        @RequestParam(value = "sort", defaultValue = "desc") String sort) {
         int pageSize = 2;
 
-        if(keyword != null && !keyword.isEmpty()){
-            List<Post> posts = service.searchPosts(keyword, sort);
+        boolean hasFilters = (keyword != null && !keyword.isEmpty())
+                || (author != null && !author.isEmpty())
+                || (tagName != null && !tagName.isEmpty());
 
+        if (hasFilters) {
+            List<Post> posts = service.searchPosts(keyword, author, tagName, sort);
             model.addAttribute("posts", posts);
             model.addAttribute("currentPage", 0);
             model.addAttribute("totalPages", 0);
         } else {
             Page<Post> postPage = service.getPaginatedposts(page, pageSize, sort);
-
             model.addAttribute("posts", postPage.getContent());
             model.addAttribute("currentPage", page);
             model.addAttribute("totalPages", postPage.getTotalPages());
         }
 
-//        model.addAttribute("posts", service.getAllPosts());
+        model.addAttribute("allAuthors", service.getAllAuthors());
+        model.addAttribute("allTags", service.getAllTags());
         model.addAttribute("keyword", keyword);
+        model.addAttribute("author", author);
+        model.addAttribute("tagName", tagName);
         model.addAttribute("sort", sort);
         return "posts";
     }

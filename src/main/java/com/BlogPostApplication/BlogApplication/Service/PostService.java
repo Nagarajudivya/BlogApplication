@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
+import java.util.Comparator;
 import java.util.ArrayList;
 
 import java.util.List;
@@ -79,15 +80,31 @@ public class PostService {
         return repository.findAll(pageable);
     }
 
-    public List<Post> searchPosts(String keyword, String sort){
-        if(keyword == null && keyword.trim().isEmpty()){
-            return repository.findAll();
-        }
-        Sort sorting = sort != null &&sort.equals("asc")
+//    public List<Post> searchPosts(String keyword, String author, String tagName, String sort){
+//        if(keyword == null && keyword.trim().isEmpty()){
+//            return repository.findAll();
+//        }
+//        Sort sorting = sort != null &&sort.equals("asc")
+//                ? Sort.by("publishedAt").ascending()
+//                : Sort.by("publishedAt").descending();
+////        String sortOrder = (sort != null && sort.equals("asc")) ? "asc" : "desc";
+//        return repository.searchPosts(keyword.trim(), sorting);
+//    }
+
+    public List<Post> searchPosts(String keyword, String author, String tagName, String sort) {
+        String kw   = (keyword != null && !keyword.trim().isEmpty()) ? keyword.trim() : null;
+        String auth = (author != null && !author.trim().isEmpty()) ? author.trim().toLowerCase() : null;
+        String tag  = (tagName != null && !tagName.trim().isEmpty()) ? tagName.trim().toLowerCase() : null;
+
+        Sort sorting = "asc".equals(sort)
                 ? Sort.by("publishedAt").ascending()
                 : Sort.by("publishedAt").descending();
-//        String sortOrder = (sort != null && sort.equals("asc")) ? "asc" : "desc";
-        return repository.searchPosts(keyword.trim(), sorting);
+
+        return repository.searchPosts(kw, auth, tag, sorting);
+    }
+
+    public List<String> getAllAuthors() {
+        return repository.findDistinctAuthors();
     }
 }
 

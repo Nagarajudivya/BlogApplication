@@ -44,13 +44,13 @@ public class CommentService {
         }
     }
 
-    public List<Comment> getComments(Post post){
-        return repository.findByPostAndParentCommentIsNull(post);
-    }
-
-    public Comment getCommentById(Long id){
-        return repository.findById(id).orElse(null);
-    }
+//    public List<Comment> getComments(Post post){
+//        return repository.findByPostAndParentCommentIsNull(post);
+//    }
+//
+//    public Comment getCommentById(Long id){
+//        return repository.findById(id).orElse(null);
+//    }
 
     public void deleteComment(Long id){
         repository.deleteById(id);
