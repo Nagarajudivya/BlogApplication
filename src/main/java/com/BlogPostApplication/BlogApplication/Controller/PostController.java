@@ -51,7 +51,7 @@ public class PostController {
                         @RequestParam(value = "author", required = false) String author,
                         @RequestParam(value = "tagName", required = false) String tagName,
                         @RequestParam(value = "sort", defaultValue = "desc") String sort) {
-        int pageSize = 2;
+        int pageSize = 4;
 
         boolean hasFilters = (keyword != null && !keyword.isEmpty())
                 || (author != null && !author.isEmpty())

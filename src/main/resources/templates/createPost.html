@@ -1,23 +1,229 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Create Post</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h2> Create Post </h2>-->
+
+<!--<form action="/save" method="post">-->
+<!--    Title: <input type="text" name="title"> <br><br>-->
+<!--    Excerpt: <input type="text" name="excerpt"><br><br>-->
+<!--    Content: <input type="text" name="content"><br><br>-->
+<!--    Author: <input type="text" name="author"><br><br>-->
+
+<!--    Tags: <input type="text" name="tagNames" placeholder="Enter Tags">-->
+<!--    <br><br>-->
+
+<!--    <button type="submit">Save</button>-->
+<!--</form>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Create Post</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            background: #fff;
+            border-bottom: 2px solid #111;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .header a {
+            font-size: 14px;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .header a:hover { color: #111; text-decoration: underline; }
+
+        /* CENTER WRAPPER */
+        .wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 36px 40px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+
+        .form-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* FORM FIELDS */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea {
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #111;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus {
+            border-color: #111;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group .hint {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* BUTTONS */
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-save {
+            padding: 10px 28px;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-save:hover { opacity: 0.8; }
+
+        .btn-cancel {
+            padding: 10px 28px;
+            background: #fff;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-cancel:hover { background: #f5f5f5; }
+    </style>
 </head>
 <body>
-<h2> Create Post </h2>
 
-<form action="/save" method="post">
-    Title: <input type="text" name="title"> <br><br>
-    Excerpt: <input type="text" name="excerpt"><br><br>
-    Content: <input type="text" name="content"><br><br>
-    Author: <input type="text" name="author"><br><br>
+<!-- HEADER -->
+<div class="header">
+    <h1>My Blog Application</h1>
+    <a href="/">← Back to Posts</a>
+</div>
 
-    Tags: <input type="text" name="tagNames" placeholder="Enter Tags">
-    <br><br>
+<!-- CENTERED FORM -->
+<div class="wrapper">
+    <div class="form-card">
+        <h2>Create New Post</h2>
 
-    <button type="submit">Save</button>
-</form>
+        <form action="/save" method="post">
+
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" name="title" placeholder="Enter post title">
+            </div>
+
+            <div class="form-group">
+                <label>Excerpt</label>
+                <input type="text" name="excerpt" placeholder="Short description of the post">
+            </div>
+
+            <div class="form-group">
+                <label>Content</label>
+                <textarea name="content" placeholder="Write your post content here..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Author</label>
+                <input type="text" name="author" placeholder="Author name">
+            </div>
+
+            <div class="form-group">
+                <label>Tags</label>
+                <input type="text" name="tagNames" placeholder="e.g. java, spring, web">
+                <span class="hint">Separate multiple tags with commas</span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">Save Post</button>
+                <a href="/" class="btn-cancel">Cancel</a>
+            </div>
+
+        </form>
+    </div>
+</div>
 
 </body>
 </html>

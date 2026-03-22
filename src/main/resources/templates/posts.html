@@ -1,141 +1,385 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Blog Application</title>-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: Arial;-->
+<!--        }-->
+
+<!--        .top-bar {-->
+<!--            margin-bottom: 20px;-->
+<!--        }-->
+
+<!--        .post-container {-->
+<!--            display: flex;-->
+<!--            flex-wrap: wrap;-->
+<!--            gap: 20px;-->
+<!--        }-->
+
+<!--        .post-card {-->
+<!--            border: 1px solid #ccc;-->
+<!--            padding: 15px;-->
+<!--            width: 300px;-->
+<!--            border-radius: 10px;-->
+<!--            box-shadow: 2px 2px 10px #ccc;-->
+<!--        }-->
+
+<!--        .post-card h2 a {-->
+<!--            text-decoration: none;-->
+<!--            color: black;-->
+<!--        }-->
+
+<!--        .actions a {-->
+<!--            margin-right: 10px;-->
+<!--            color: blue;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>My Blog Application</h1>-->
+
+<!--<div class="top-bar">-->
+<!--    <a href="/create" class="add-button">Add Post</a>-->
+<!--</div>-->
+
+<!--<div style="margin-bottom: 20px;">-->
+
+<!--    <form action="/" method="get">-->
+
+<!--        <input type="text" name="keyword"-->
+<!--               th:value="${keyword}"-->
+<!--               placeholder="Search by title, content, author, tags..."-->
+<!--               style="padding: 8px; width: 250px; border-radius: 5px; border: 1px solid #ccc;">-->
+
+<!--        <select name="author" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">-->
+<!--            <option value="">All Authors</option>-->
+<!--            <option th:each="a : ${allAuthors}"-->
+<!--                    th:value="${a}"-->
+<!--                    th:text="${a}"-->
+<!--                    th:selected="${a == author}">-->
+<!--            </option>-->
+<!--        </select>-->
+
+<!--        <select name="tagName" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">-->
+<!--            <option value="">All Tags</option>-->
+<!--            <option th:each="tag : ${allTags}"-->
+<!--                    th:value="${tag.name}"-->
+<!--                    th:text="${tag.name}"-->
+<!--                    th:selected="${tag.name == tagName}">-->
+<!--            </option>-->
+<!--        </select>-->
+
+<!--        <input type="hidden" name="sort" id="sortInput" th:value="${sort}">-->
+
+<!--        <button type="submit"-->
+<!--                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #007bff; color: white;">-->
+<!--             Search-->
+<!--        </button>-->
+
+<!--        <button type="submit" onclick="document.getElementById('sortInput').value='asc'"-->
+<!--                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #28a745; color: white;">-->
+<!--            ↑ Oldest First-->
+<!--        </button>-->
+
+<!--        <button type="submit" onclick="document.getElementById('sortInput').value='desc'"-->
+<!--                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #6c757d; color: white;">-->
+<!--            ↓ Newest First-->
+<!--        </button>-->
+
+<!--        <a href="/" style="margin-left: 10px;">Reset</a>-->
+
+<!--    </form>-->
+
+<!--</div>-->
+
+<!--<div class="post-container">-->
+<!--    <div th:each="post: ${posts}" class="post-card">-->
+<!--&lt;!&ndash;        <h2 th:text="${post.title}"></h2>&ndash;&gt;-->
+<!--        <h2>-->
+<!--            <a th:href="@{/post/{id}(id=${post.id})}"-->
+<!--               th:text="${post.title}"></a>-->
+<!--        </h2>-->
+
+<!--        <p>-->
+<!--            <strong>Author:</strong> <span th:text="${post.author}"></span>,-->
+<!--            <span th:text="${#temporals.format(post.createdAt, 'dd-MM-yyyy')}"></span>-->
+<!--        </p>-->
+
+<!--        <p>-->
+<!--            <strong>Content: </strong><span th:text="${post.content}"></span>-->
+<!--        </p>-->
+
+<!--        <a th:href="@{/edit/{id}(id=${post.id})}">Edit</a>-->
+<!--        <a th:href="@{/delete/{id}(id=${post.id})}">Delete</a>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--<div style="margin-top: 30px; text-align: center;">-->
+
+<!--    <span th:if="${currentPage > 0}">-->
+<!--        <a th:href="@{|/?page=${currentPage - 1}|}"-->
+<!--           style="margin-right: 10px;">Previous</a>-->
+<!--    </span>-->
+
+<!--    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">-->
+<!--        <a th:href="@{|/?page=${i}|}"-->
+<!--           th:text="${i + 1}"-->
+<!--           style="margin: 5px;"-->
+<!--           th:styleappend="${i == currentPage} ? 'font-weight:bold; color:red;' : ''">-->
+<!--        </a>-->
+<!--    </span>-->
+
+<!--    <span th:if="${currentPage < totalPages - 1}">-->
+<!--        <a th:href="@{|/?page=${currentPage + 1}|}"-->
+<!--           style="margin-left: 10px;">Next</a>-->
+<!--    </span>-->
+
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Blog Application</title>
     <style>
-        body {
-            font-family: Arial;
-        }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
 
-        .top-bar {
-            margin-bottom: 20px;
-        }
-
-        .post-container {
+        /* HEADER */
+        .header {
             display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-bottom: 1px solid #ccc;
         }
-
-        .post-card {
+        .header h1 { font-size: 22px; margin: 0; }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-right input[type="text"] {
+            padding: 7px 12px;
             border: 1px solid #ccc;
-            padding: 15px;
-            width: 300px;
-            border-radius: 10px;
-            box-shadow: 2px 2px 10px #ccc;
+            border-radius: 20px;
+            font-size: 14px;
+            width: 200px;
+            outline: none;
         }
-
-        .post-card h2 a {
+        .btn-search {
+            padding: 7px 16px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-add {
+            padding: 7px 16px;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
             text-decoration: none;
-            color: black;
         }
 
-        .actions a {
-            margin-right: 10px;
-            color: blue;
+        /* FILTER BAR */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 10px 24px;
+            border-bottom: 1px solid #ccc;
         }
+        .filter-bar select {
+            padding: 7px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .sort-group { display: flex; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; }
+        .sort-btn {
+            padding: 7px 14px;
+            background: #fff;
+            border: none;
+            border-right: 1px solid #ccc;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .sort-btn:last-child { border-right: none; }
+        .sort-btn:hover, .sort-btn.active { background: #111; color: #fff; }
+        .btn-reset {
+            padding: 7px 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fff;
+            font-size: 13px;
+            text-decoration: none;
+            color: #333;
+        }
+        .btn-reset:hover { background: #f0f0f0; }
+
+        /* POST GRID */
+        .main { padding: 0 24px 40px; }
+.post-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;                          /* gap between cards */
+    padding: 20px 0;
+    border: none;                       /* remove grid border */
+}
+
+.post-card {
+    padding: 20px;
+    border: 1px solid #ccc;             /* each card has its own box */
+    border-radius: 8px;
+    min-height: 280px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.08);
+    display: flex;                  /* add this */
+    flex-direction: column;
+}
+
+        .post-card h2 { font-size: 18px; margin: 0 0 6px; }
+        .post-card h2 a { text-decoration: none; color: #111; }
+        .post-card h2 a:hover { text-decoration: underline; }
+        .post-meta { font-size: 13px; color: #666; margin-bottom: 10px; }
+        .post-content { font-size: 14px; color: #444; line-height: 1.6; margin-bottom: 14px; }
+        .post-actions { display: flex; gap: 14px; margin-top: auto;}
+        .post-actions a { font-size: 13px; color: #333; text-decoration: none; }
+        .post-actions a:hover { text-decoration: underline; }
+        .post-actions a.delete:hover { color: red; }
+
+        /* EMPTY */
+        .empty { text-align: center; padding: 60px; border: 1px solid #ccc; color: #999; font-size: 15px; }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0 0;
+            border-top: 1px solid #ccc;
+        }
+        .pagination a { font-size: 14px; color: #111; text-decoration: none; }
+        .pagination a:hover { text-decoration: underline; }
+        .pagination a.disabled { color: #ccc; pointer-events: none; }
+        .page-numbers { display: flex; gap: 4px; }
+        .page-numbers a {
+            width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid #ccc; border-radius: 3px;
+            font-size: 13px; color: #111; text-decoration: none;
+        }
+        .page-numbers a.active { background: #111; color: #fff; border-color: #111; }
+        .page-numbers a:hover { background: #f0f0f0; }
     </style>
 </head>
 <body>
-<h1>My Blog Application</h1>
 
-<div class="top-bar">
-    <a href="/create" class="add-button">Add Post</a>
-</div>
-
-<div style="margin-bottom: 20px;">
-
-    <form action="/" method="get">
-
-        <input type="text" name="keyword"
-               th:value="${keyword}"
-               placeholder="Search by title, content, author, tags..."
-               style="padding: 8px; width: 250px; border-radius: 5px; border: 1px solid #ccc;">
-
-        <select name="author" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-            <option value="">All Authors</option>
-            <option th:each="a : ${allAuthors}"
-                    th:value="${a}"
-                    th:text="${a}"
-                    th:selected="${a == author}">
-            </option>
-        </select>
-
-        <select name="tagName" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
-            <option value="">All Tags</option>
-            <option th:each="tag : ${allTags}"
-                    th:value="${tag.name}"
-                    th:text="${tag.name}"
-                    th:selected="${tag.name == tagName}">
-            </option>
-        </select>
-
-        <input type="hidden" name="sort" id="sortInput" th:value="${sort}">
-
-        <button type="submit"
-                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #007bff; color: white;">
-             Search
-        </button>
-
-        <button type="submit" onclick="document.getElementById('sortInput').value='asc'"
-                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #28a745; color: white;">
-            ↑ Oldest First
-        </button>
-
-        <button type="submit" onclick="document.getElementById('sortInput').value='desc'"
-                style="padding: 8px 12px; border-radius: 5px; border: none; background-color: #6c757d; color: white;">
-            ↓ Newest First
-        </button>
-
-        <a href="/" style="margin-left: 10px;">Reset</a>
-
-    </form>
-
-</div>
-
-<div class="post-container">
-    <div th:each="post: ${posts}" class="post-card">
-<!--        <h2 th:text="${post.title}"></h2>-->
-        <h2>
-            <a th:href="@{/post/{id}(id=${post.id})}"
-               th:text="${post.title}"></a>
-        </h2>
-
-        <p>
-            <strong>Author:</strong> <span th:text="${post.author}"></span>,
-            <span th:text="${#temporals.format(post.createdAt, 'dd-MM-yyyy')}"></span>
-        </p>
-
-        <p>
-            <strong>Content: </strong><span th:text="${post.content}"></span>
-        </p>
-
-        <a th:href="@{/edit/{id}(id=${post.id})}">Edit</a>
-        <a th:href="@{/delete/{id}(id=${post.id})}">Delete</a>
+<!-- HEADER -->
+<div class="header">
+    <h1>My Blog Application</h1>
+    <div class="header-right">
+        <form action="/" method="get" id="mainForm" style="display:contents;">
+            <input type="text"
+                   name="keyword"
+                   th:value="${keyword}"
+                   placeholder="Search..."
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('mainForm').submit();}">
+            <input type="hidden" id="authorHidden"  name="author"  th:value="${author}">
+            <input type="hidden" id="tagNameHidden" name="tagName" th:value="${tagName}">
+            <input type="hidden" id="sortHidden"    name="sort"    th:value="${sort != null ? sort : 'desc'}">
+            <button type="submit" class="btn-search">Search</button>
+        </form>
+        <a href="/create" class="btn-add">+ Add Post</a>
     </div>
 </div>
 
-<div style="margin-top: 30px; text-align: center;">
+<!-- FILTER BAR -->
+<div class="filter-bar">
+    <select onchange="go('authorHidden', this.value)">
+        <option value="">Filter: All Authors</option>
+        <option th:each="a : ${allAuthors}"
+                th:value="${a}" th:text="${a}"
+                th:selected="${a == author}"></option>
+    </select>
 
-    <span th:if="${currentPage > 0}">
-        <a th:href="@{|/?page=${currentPage - 1}|}"
-           style="margin-right: 10px;">Previous</a>
-    </span>
+    <select onchange="go('tagNameHidden', this.value)">
+        <option value="">Filter: All Tags</option>
+        <option th:each="tag : ${allTags}"
+                th:value="${tag.name}" th:text="${tag.name}"
+                th:selected="${tag.name == tagName}"></option>
+    </select>
 
-    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
-        <a th:href="@{|/?page=${i}|}"
-           th:text="${i + 1}"
-           style="margin: 5px;"
-           th:styleappend="${i == currentPage} ? 'font-weight:bold; color:red;' : ''">
-        </a>
-    </span>
+    <div class="sort-group">
+        <button type="button" class="sort-btn"
+                th:classappend="${sort == 'asc'} ? ' active'"
+                onclick="go('sortHidden','asc')">↑ Ascending</button>
+        <button type="button" class="sort-btn"
+                th:classappend="${sort == 'desc' or sort == null} ? ' active'"
+                onclick="go('sortHidden','desc')">↓ Descending</button>
+    </div>
 
-    <span th:if="${currentPage < totalPages - 1}">
-        <a th:href="@{|/?page=${currentPage + 1}|}"
-           style="margin-left: 10px;">Next</a>
-    </span>
+    <a href="/" class="btn-reset">Reset</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- Post Grid -->
+    <div class="post-grid" th:if="${not #lists.isEmpty(posts)}">
+        <div class="post-card" th:each="post : ${posts}">
+            <h2>
+                <a th:href="@{/post/{id}(id=${post.id})}"
+                   th:text="${post.title}">Title</a>
+            </h2>
+            <div class="post-meta">
+                <strong th:text="${post.author}">Author</strong>,
+                <span th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy')}">Date</span>
+            </div>
+            <div class="post-content" th:text="${post.content}">Content...</div>
+            <div class="post-actions">
+                <a th:href="@{/edit/{id}(id=${post.id})}">Edit</a>
+                <a th:href="@{/delete/{id}(id=${post.id})}" class="delete">Delete</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty" th:if="${#lists.isEmpty(posts)}">
+        No posts found. Try adjusting your search or filters.
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" th:if="${totalPages > 0}">
+        <a th:href="@{/(page=${currentPage - 1}, sort=${sort})}"
+           th:classappend="${currentPage == 0} ? ' disabled'">&lt; Previous</a>
+
+        <div class="page-numbers">
+            <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+               th:href="@{/(page=${i}, sort=${sort})}"
+               th:text="${i + 1}"
+               th:classappend="${i == currentPage} ? ' active'"></a>
+        </div>
+
+        <a th:href="@{/(page=${currentPage + 1}, sort=${sort})}"
+           th:classappend="${currentPage >= totalPages - 1} ? ' disabled'">Next &gt;</a>
+    </div>
 
 </div>
+
+<script>
+    function go(fieldId, value) {
+        document.getElementById(fieldId).value = value;
+        document.getElementById('mainForm').submit();
+    }
+</script>
+
 </body>
 </html>
