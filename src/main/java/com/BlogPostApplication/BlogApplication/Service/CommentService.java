@@ -5,6 +5,8 @@ import com.BlogPostApplication.BlogApplication.Repository.CommentRepository;
 import com.BlogPostApplication.BlogApplication.Repository.PostRepository;
 import org.springframework.stereotype.Service;
 import com.BlogPostApplication.BlogApplication.Entities.Comment;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -30,6 +32,7 @@ public class CommentService {
         comment.setName(name);
         comment.setEmail(email);
         comment.setComment(commentText);
+        comment.setCreatedAt(LocalDateTime.now());
 
         Post post = postRepository.findById(postId).orElseThrow();
         comment.setPost(post);

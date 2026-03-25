@@ -282,26 +282,39 @@
 </head>
 <body>
 
-<!-- HEADER -->
+
 <div class="header">
     <h1>My Blog Application</h1>
     <div class="header-right">
         <form action="/" method="get" id="mainForm" style="display:contents;">
             <input type="text"
-                   name="keyword"
-                   th:value="${keyword}"
+                   name="search"
+                   th:value="${search}"
                    placeholder="Search..."
-                   onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('mainForm').submit();}">
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();
+                   document.getElementById('mainForm').submit();}">
             <input type="hidden" id="authorHidden"  name="author"  th:value="${author}">
             <input type="hidden" id="tagNameHidden" name="tagName" th:value="${tagName}">
-            <input type="hidden" id="sortHidden"    name="sort"    th:value="${sort != null ? sort : 'desc'}">
+            <input type="hidden" id="sortFieldHidden"    name="sortField"    th:value="${sortField}">
+            <input type="hidden" id="orderHidden"  name="order"  th:value="${order}">
+            <input type="hidden"  name="limit"  th:value="${limit}">
+
             <button type="submit" class="btn-search">Search</button>
         </form>
-        <a href="/create" class="btn-add">+ Add Post</a>
+
+        <a href="/create" class="btn-add"
+           sec :authorize="hasAnyAuthority('ROLE_AUTHOR','ROLE_ADMIN')">
+            + Add Post
+        </a>
+
+        <a href="/login" class="btn-auth"
+           sec :authorize="isAnonymous()">Login</a>
+
+        <a href="/logout" class="btn-auth"
+           sec :authorize="isAuthenticated()">Logout</a>
     </div>
 </div>
 
-<!-- FILTER BAR -->
 <div class="filter-bar">
     <select onchange="go('authorHidden', this.value)">
         <option value="">Filter: All Authors</option>
@@ -319,20 +332,19 @@
 
     <div class="sort-group">
         <button type="button" class="sort-btn"
-                th:classappend="${sort == 'asc'} ? ' active'"
-                onclick="go('sortHidden','asc')">↑ Ascending</button>
+                th:classappend="${order == 'asc'} ? ' active'"
+                onclick="goSort('publishedAt','asc')">↑ Ascending</button>
         <button type="button" class="sort-btn"
-                th:classappend="${sort == 'desc' or sort == null} ? ' active'"
-                onclick="go('sortHidden','desc')">↓ Descending</button>
+                th:classappend="${order == 'desc' or sort == null} ? ' active'"
+                onclick="goSort('publishedAt','desc')">↓ Descending</button>
     </div>
 
     <a href="/" class="btn-reset">Reset</a>
 </div>
 
-<!-- MAIN -->
+
 <div class="main">
 
-    <!-- Post Grid -->
     <div class="post-grid" th:if="${not #lists.isEmpty(posts)}">
         <div class="post-card" th:each="post : ${posts}">
             <h2>
@@ -343,33 +355,43 @@
                 <strong th:text="${post.author}">Author</strong>,
                 <span th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy')}">Date</span>
             </div>
+
             <div class="post-content" th:text="${post.content}">Content...</div>
+
+            <div class="post-tags">
+                <span th:text="${#strings.listJoin(post.tags.![name], ', ')}"></span>
+            </div>
+
             <div class="post-actions">
                 <a th:href="@{/edit/{id}(id=${post.id})}">Edit</a>
-                <a th:href="@{/delete/{id}(id=${post.id})}" class="delete">Delete</a>
+                <a th:href="@{/delete/{id}(id=${post.id})}">Delete</a>
             </div>
         </div>
     </div>
 
-    <!-- Empty State -->
+
     <div class="empty" th:if="${#lists.isEmpty(posts)}">
-        No posts found. Try adjusting your search or filters.
+        No posts found.
     </div>
 
-    <!-- Pagination -->
     <div class="pagination" th:if="${totalPages > 0}">
-        <a th:href="@{/(page=${currentPage - 1}, sort=${sort})}"
-           th:classappend="${currentPage == 0} ? ' disabled'">&lt; Previous</a>
+
+        <a th:href="@{/(start=${start - limit}, limit=${limit},
+                       sortField=${sortField}, order=${order})}"
+           th:classappend="${start <= 1} ? ' disabled'">&lt; Previous</a>
 
         <div class="page-numbers">
-            <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
-               th:href="@{/(page=${i}, sort=${sort})}"
-               th:text="${i + 1}"
-               th:classappend="${i == currentPage} ? ' active'"></a>
+            <a th:each="i : ${#numbers.sequence(1, totalPages)}"
+               th:href="@{/(start=${(i-1) * limit + 1}, limit=${limit},
+                           sortField=${sortField}, order=${order})}"
+               th:text="${i}"
+               th:classappend="${start == (i-1) * limit + 1} ? ' active'"></a>
         </div>
 
-        <a th:href="@{/(page=${currentPage + 1}, sort=${sort})}"
-           th:classappend="${currentPage >= totalPages - 1} ? ' disabled'">Next &gt;</a>
+        <a th:href="@{/(start=${start + limit}, limit=${limit},
+                       sortField=${sortField}, order=${order})}"
+           th:classappend="${start + limit > totalPages * limit} ? ' disabled'">
+            Next &gt;</a>
     </div>
 
 </div>
@@ -377,6 +399,12 @@
 <script>
     function go(fieldId, value) {
         document.getElementById(fieldId).value = value;
+        document.getElementById('mainForm').submit();
+    }
+
+    function goSort(field, ord) {
+        document.getElementById('sortFieldHidden').value = field;
+        document.getElementById('orderHidden').value = ord;
         document.getElementById('mainForm').submit();
     }
 </script>

@@ -3,6 +3,8 @@ package com.BlogPostApplication.BlogApplication.Entities;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.time.LocalDateTime;
@@ -26,7 +28,7 @@ public class Comment {
 
 //    private int post_id;
 
-    @Column(name = "created_at", updatable = false)
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @PrePersist
@@ -34,6 +36,7 @@ public class Comment {
         this.createdAt = LocalDateTime.now();
     }
 
+    @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 

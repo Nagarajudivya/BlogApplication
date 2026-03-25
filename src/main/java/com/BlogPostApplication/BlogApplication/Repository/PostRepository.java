@@ -17,6 +17,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             "LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
             "LOWER(p.content) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
             "LOWER(p.author) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
+            "LOWER(p.excerpt) LIKE LOWER(CONCAT('%', :keyword, '%')) OR " +
             "LOWER(t.name) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
 
             "AND (COALESCE(:author, '') = '' OR LOWER(p.author) = :author) " +
@@ -29,4 +30,6 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     @Query("SELECT DISTINCT p.author FROM Post p WHERE p.author IS NOT NULL")
     List<String> findDistinctAuthors();
+
+//    List<Post> findByAuthorId(Long authorId);
 }

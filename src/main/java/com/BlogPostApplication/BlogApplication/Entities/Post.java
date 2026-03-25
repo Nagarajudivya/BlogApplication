@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +34,9 @@ public class Post {
     @NotBlank
     private String author;
 
+    @Column(name = "author_id")
+    private Long authorId;
+
     @Column(name = "published_at")
     private LocalDateTime publishedAt;
 
@@ -46,6 +51,7 @@ public class Post {
         this.createdAt = LocalDateTime.now();
     }
 
+    @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 

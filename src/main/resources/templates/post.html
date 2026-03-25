@@ -329,13 +329,13 @@
 </head>
 <body>
 
-<!-- HEADER -->
+
 <div class="header">
     <h1>My Blog Application</h1>
     <a href="/">← Back to Posts</a>
 </div>
 
-<!-- WRAPPER -->
+
 <div class="wrapper">
     <div class="container">
 
@@ -346,7 +346,7 @@
             <div class="post-meta">
                 <strong>Author: </strong>
                 <span th:text="${post.author}">Author</span> &nbsp;·&nbsp;
-                <span th:text="${#temporals.format(post.createdAt, 'dd-MM-yyyy')}">Date</span>
+                <span th:text="${#temporals.format(post.publishedAt, 'dd-MM-yyyy')}">Date</span>
             </div>
 
             <div class="post-content">
