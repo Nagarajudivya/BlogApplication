@@ -1,5 +1,6 @@
 package com.BlogPostApplication.BlogApplication.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -41,6 +42,8 @@ public class Tag {
         this.updatedAt = LocalDateTime.now();
     }
 
+
     @ManyToMany(mappedBy = "tags")
+    @JsonIgnore
     private List<Post> posts = new ArrayList<>();
 }

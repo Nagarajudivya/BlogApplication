@@ -33,4 +33,8 @@ public class MyUserDetailsService implements UserDetailsService {
 //                Collections.singleton(() -> user.getRole())
         );
     }
+
+    public boolean existsByEmail(String email){
+        return userRepository.findByEmail(email) != null;
+    }
 }

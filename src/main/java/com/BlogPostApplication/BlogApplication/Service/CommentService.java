@@ -19,14 +19,6 @@ public class CommentService {
         this.postRepository = postRepository;
     }
 
-//    public void addComment(Long postId, String name, String email, String commentText){
-//        Post post = postRepository.findById(postId).orElse(null);
-//        if(post != null){
-//            comment.setPost(post);
-//            repository.save(comment);
-//        }
-//    }
-
     public void addComment(Long postId, String name, String email, String commentText){
         Comment comment = new Comment();
         comment.setName(name);
@@ -50,37 +42,21 @@ public class CommentService {
 //    public List<Comment> getComments(Post post){
 //        return repository.findByPostAndParentCommentIsNull(post);
 //    }
-//
-//    public Comment getCommentById(Long id){
-//        return repository.findById(id).orElse(null);
-//    }
+
+
+    public List<Comment> getCommentsByPostId(Long postId){
+        Post post = postRepository.findById(postId).orElse(null);
+        if(post != null){
+            return repository.findByPostAndParentCommentIsNull(post);
+        }
+        return List.of();
+    }
 
     public void deleteComment(Long id){
         repository.deleteById(id);
     }
 
-//    public void addReply(Long parentId, Comment reply){
-//        Comment parent = repository.findById(parentId).orElse(null);
-//
-//        if (parent != null){
-//            reply.setParentComment(parent);
-//            reply.setPost(parent.getPost());
-//            repository.save(reply);
-//        }
-//    }
-
-//    public void addReply(Long parentId, Long postId, String name, String email, String commenttext) {
-//        Comment reply = new Comment();
-//        reply.setName(name);
-//        reply.setEmail(email);
-//        reply.setComment(commenttext);
-//
-//        Comment parent = repository.findById(parentId).orElseThrow();
-//        Post post = postRepository.findById(postId).orElseThrow();
-//
-//        reply.setParentComment(parent);
-//        reply.setPost(post);
-//
-//        repository.save(reply);
-//    }
+    public Comment getCommentById(Long id){
+        return repository.findById(id).orElse(null);
+    }
 }

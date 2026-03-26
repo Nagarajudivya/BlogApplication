@@ -176,7 +176,7 @@
         Registration failed. Please try again.
     </div>
 
-    <form action="/register" method="post" onsubmit="return validatePasswords()">
+    <form th:action="@{/register}" method="post" onsubmit="return validatePasswords()">
 
         <div class="form-group">
             <label>Name</label>

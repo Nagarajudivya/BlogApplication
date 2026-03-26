@@ -39,6 +39,7 @@ public class UserController {
         if (user.getRole() == null || user.getRole().isEmpty()){
             user.setRole("ROLE_AUTHOR");
         }
+        System.out.println("reached herer: "+user);
         userRepository.save(user);
         return "redirect:/login";
     }

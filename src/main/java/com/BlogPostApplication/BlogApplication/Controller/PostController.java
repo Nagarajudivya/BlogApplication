@@ -4,7 +4,6 @@ import com.BlogPostApplication.BlogApplication.Entities.Tag;
 import com.BlogPostApplication.BlogApplication.Entities.User;
 import com.BlogPostApplication.BlogApplication.Repository.UserRepository;
 import com.BlogPostApplication.BlogApplication.Service.PostService;
-import com.BlogPostApplication.BlogApplication.Service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;

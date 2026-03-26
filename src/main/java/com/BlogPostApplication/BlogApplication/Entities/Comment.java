@@ -1,5 +1,6 @@
 package com.BlogPostApplication.BlogApplication.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -46,6 +47,7 @@ public class Comment {
     }
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name ="post_id")
     private Post post;
 
